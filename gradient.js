@@ -1,4 +1,6 @@
-/* joegarvin.com background gradient. One file, no libraries. Add to every page: <script src="/gradient.js" defer></script>
+/* joegarvin.com background gradient.
+   November 29, 2026 (Joe's picks from the monospace type study): veil 0.08, colour strength 0.75, grain 66% of the October amount,
+   the text on white panels set by each page. Earlier settings follow. One file, no libraries. Add to every page: <script src="/gradient.js" defer></script>
    Joe's picks from the gradient site study (October 20, 2026): cold room palette with the darkest color lifted, mesh shape, seed 7,
    scale 1.1, warp 0.36, softness 0.89, grain 0.49, 10 second seamless loop, 60 frame cap, paper veil 0.55 on every page,
    page grain overlay 0.86, same motion on home, shared timeline across pages, no plate under the home square. */
@@ -6,10 +8,12 @@
   'use strict';
   var CFG = {
     palette: ['#2b5f8a', '#5fa8b5', '#9cc5a1', '#e4d8a8', '#76829f'], // cold room, darkest color lifted (was slate #3d4257)
-    seed: 7, scale: 1.1, warp: 0.36, soft: 0.89, grain: 0.49,
+    seed: 7, scale: 1.1, warp: 0.36, soft: 0.89, grain: 0.376,       // 66% of the October 0.49 (with the page grain below)
+    sat: 0.75,          // colour strength: 1 is the full palette, 0 is grey
+   
     period: 10,          // seconds for one seamless loop
-    veil: 0.55,          // white paper laid over the gradient, every page
-    pageGrain: 0.86,     // opacity of the site's four grain layers
+    veil: 0.08,          // the page's paper colour laid over the gradient, every page (was 0.55)
+    pageGrain: 0.66,     // opacity of the site's four grain layers, every screen width (was 0.86, wide screens only)
     homeRate: 1,         // 1 = same speed on home. 0.35 = slower, 0 = still
     fps: 60,
     maxPixels: 3e6,      // render size cap; a very large display renders smaller and is stretched
@@ -26,8 +30,9 @@
   var st = d.createElement('style');
   st.textContent =
     '#jg-bg,#jg-veil{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}' +
-    '#jg-veil{background:#fff;opacity:' + CFG.veil + '}' +
-    '@media (min-width:720px){.grain{opacity:' + CFG.pageGrain + '}}' +
+    '#jg-veil{background:var(--paper,#fff);opacity:' + CFG.veil + '}' +
+    '.grain{opacity:' + CFG.pageGrain + '}' +
+    'html.dark .grain{filter:invert(1);opacity:' + (CFG.pageGrain * .55) + '}html.dark .grain i{mix-blend-mode:screen}' +
     (CFG.inkLabels ? ':root{--soft:#3d4257}' : '');
   d.head.appendChild(st);
   var cv = d.createElement('canvas');
@@ -52,7 +57,7 @@
   var VS = '#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0.,1.);}';
   var FS = [
     '#version 300 es', 'precision highp float;',
-    'uniform vec2 uRes;uniform float uA;uniform vec2 uSeed;uniform vec3 uPal[5];uniform float uFrame;',
+    'uniform vec2 uRes;uniform float uA;uniform vec2 uSeed;uniform vec3 uPal[5];uniform float uFrame;uniform float uSat;',
     'const float SC=' + CFG.scale.toFixed(3) + ',WARP=' + CFG.warp.toFixed(3) + ',SOFT=' + CFG.soft.toFixed(3) + ',GRAIN=' + CFG.grain.toFixed(3) + ';',
     'out vec4 oc;',
     'float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}',
@@ -67,7 +72,7 @@
     ' for(int i=0;i<5;i++){float fi=float(i);',
     '  vec2 b=vec2(h21(vec2(fi,uSeed.x))*2.-1.,h21(vec2(fi+9.,uSeed.y))*2.-1.)*vec2(1.5,.95);',
     '  vec2 c=b+orb(fi*1.3,.28+.06*fi);float d=length(u-c);float w=1./pow(d*d+.03,ex);acc+=w*uPal[i];ws+=w;}',
-    ' vec3 col=acc/ws;',
+    ' vec3 col=acc/ws;col=mix(vec3(dot(col,vec3(.299,.587,.114))),col,uSat);',
     ' float g1=h21(fr+vec2(fract(uFrame*.173)*97.,fract(uFrame*.291)*57.))-.5;',
     ' float g2=h21(floor(fr*.5)+vec2(fract(uFrame*.11)*31.,7.))-.5;',
     ' col+=(g1*.6+g2*.5)*GRAIN*.28;',
@@ -85,7 +90,7 @@
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
     gl.useProgram(pr);
-    ['uRes', 'uA', 'uSeed', 'uPal', 'uFrame'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    ['uRes', 'uA', 'uSeed', 'uPal', 'uFrame', 'uSat'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
     gl.bindVertexArray(gl.createVertexArray());
   } catch (e) { fallback(); return; }
 
@@ -109,6 +114,7 @@
     gl.uniform2f(U.uSeed, seed[0], seed[1]);
     gl.uniform3fv(U.uPal, pal);
     gl.uniform1f(U.uFrame, frame);
+    gl.uniform1f(U.uSat, CFG.sat);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function size() {

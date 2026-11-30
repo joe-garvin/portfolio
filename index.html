@@ -11,25 +11,23 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://joegarvin.com/">
 <link rel="canonical" href="https://joegarvin.com/">
-<link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:image" content="https://joegarvin.com/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-@font-face{font-family:'Newsreader';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/newsreader-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
-@font-face{font-family:'Newsreader';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/newsreader-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+<style>@font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-mono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/geist-mono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   :root{
-    --paper:#ffffff; --ink:#3d4257; --soft:#6f7284; --faint:#d6d8e0;
-    --serif:"Newsreader","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
-    --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --paper:#ffffff; --ink:#0c0c0d; --soft:#5b5c62; --faint:#dadadd;
+    --serif:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
     --m:clamp(24px,6vw,96px);
   }
   html,body{height:100%}
-  body{background:var(--paper);color:var(--ink);font-family:var(--serif);overflow:hidden;-webkit-font-smoothing:antialiased}
+  body{font-size:.88rem;background:var(--paper);color:var(--ink);font-family:var(--serif);overflow:hidden;-webkit-font-smoothing:antialiased}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 
   /* film grain on white: a fine layer, an uneven copy of it, a coarser layer, and light specks.
@@ -45,12 +43,12 @@
 
   /* the text: name in title case, everything else lowercase */
   .copy{position:fixed;z-index:3;left:var(--m);top:46%;transform:translateY(-50%);animation:rise 1.4s ease-out both}
-  .copy h1{font-weight:400;font-size:clamp(2.2rem,3.5vw,3.1rem);letter-spacing:-.012em;line-height:1.05}
-  .copy .role{font-family:var(--mono);font-size:.74rem;letter-spacing:.07em;color:var(--soft);margin:.95rem 0 2.1rem}
+  .copy h1{font-weight:400;font-size:clamp(1.936rem,3.08vw,2.728rem);letter-spacing:-.012em;line-height:1.05}
+  .copy .role{font-family:var(--mono);font-size:.814rem;letter-spacing:.07em;color:var(--soft);margin:.95rem 0 2.1rem}
   .copy nav[hidden]{display:none}
   .copy:has(nav[hidden]) .role{margin-bottom:0}
   .copy ul{list-style:none;display:flex;flex-direction:column;align-items:flex-start;gap:.55rem}
-  .copy a{color:var(--ink);font-size:1.14rem;text-decoration:none;padding-bottom:2px;
+  .copy a{color:var(--ink);font-size:1.003rem;text-decoration:none;padding-bottom:2px;
     background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1px no-repeat,linear-gradient(var(--faint),var(--faint)) 0 100%/100% 1px no-repeat;
     transition:background-size .35s ease}
   .copy a:hover,.copy a:focus-visible{background-size:100% 1px,100% 1px}
@@ -60,7 +58,7 @@
 
   @media (max-width:719px){
     .copy{left:24px;right:24px;top:30px;transform:none;animation-name:rise-m}
-    .copy h1{font-size:2.1rem}
+    .copy h1{font-size:1.848rem}
     .copy .role{margin:.7rem 0 .7rem}
     .copy ul{gap:0}
     .copy a{display:inline-block;padding:.95rem 0 .65rem;min-width:5.5rem}
@@ -69,7 +67,7 @@
     .copy .role:has(+ nav.in-page){margin-bottom:0}
     .copy nav.in-page{position:fixed;left:0;top:0;transform-origin:0 0;z-index:3}
     .copy nav.in-page ul{height:100%;justify-content:center;gap:0}
-    .copy nav.in-page a{font-size:1.32rem;padding:.7rem 0 .45rem;min-width:7rem}
+    .copy nav.in-page a{font-size:1.162rem;padding:.7rem 0 .45rem;min-width:7rem}
     /* phones get a lighter grain, Joe's pick: amount 23, fineness 69, size 50% */
     .grain i:nth-child(1){opacity:.136}
     .grain i:nth-child(2){opacity:.038}
@@ -81,7 +79,16 @@
     .copy{animation:none}
     .copy a{transition:none}
   }
+
+  /* Joe's picks (November 29, 2026): Geist Mono, black ink, the colour behind everything. The name and links sit on the one white panel;
+     the drawn page stays directly on the colour. The panel is a hair short of opaque so browsers keep drawing the colour beneath it. */
+  html.dark{--paper:#000;--ink:#fff;--soft:#9d9ea5;--faint:#2b2b30}
+  .grain{z-index:0}
+  #doc,#dz,#fx{z-index:1}
+  .copy{background:color-mix(in srgb,var(--paper) 99.6%,transparent);padding:28px 34px 32px;margin-left:-34px}
+  @media (max-width:719px){.copy{left:12px;right:12px;top:12px;margin-left:0;padding:18px 18px 20px}}
 </style>
+<script src="/theme.js"></script>
 <script src="/gradient.js" defer></script>
 </head>
 <body>
@@ -104,7 +111,7 @@
 
 <script>
 (()=>{
-const TAU=Math.PI*2,INK='#3d4257',PENCIL='#7d8296';
+const TAU=Math.PI*2;let INK='#0c0c0d',PENCIL='#6e6f75';   /* read from the page's colours at each build, so the dark theme carries over */
 const $=id=>document.getElementById(id),docC=$('doc'),dzC=$('dz'),fxC=$('fx');
 let doc,dz,fx,W=0,H=0,DPR=1,mobile=false,F={x:0,y:0,w:0,h:0};
 /* ---------- random, noise ---------- */
@@ -409,6 +416,7 @@ function placeNav(){
   nav.style.transform=quadMatrix(w,h,[[c[0],c[1]],[c[2],c[1]],[c[2],c[3]],[c[0],c[3]]].map(q=>proj(q[0],q[1])));
 }
 function build(){
+  const cs=getComputedStyle(document.documentElement);INK=cs.getPropertyValue('--ink').trim()||INK;PENCIL=document.documentElement.classList.contains('dark')?'#8c8d93':'#6e6f75';
   DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;mobile=W<720;
   [docC,dzC,fxC].forEach(cv=>{cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR)});
   doc=docC.getContext('2d');dz=dzC.getContext('2d');fx=fxC.getContext('2d');[doc,dz,fx].forEach(c=>c.setTransform(DPR,0,0,DPR,0,0));
