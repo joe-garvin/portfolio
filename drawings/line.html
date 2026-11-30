@@ -161,7 +161,7 @@
   <div class="top"><h1>working drawings</h1><button class="theme" type="button">Dark</button></div>
   <p class="crumb"><a href="./">All series</a></p>
   <h2 class="st">Line</h2>
-  <div class="meta"><span>3 pieces</span><span>Gemini</span></div>
+  <div class="meta"><span>4 pieces</span><span>Gemini</span></div>
   <p class="lab credit">Made with Nano Banana 2 in Gemini</p>
   <div class="grid" id="grid"></div>
   <nav class="pager" aria-label="More series"><a href="indigo.html"><span>Previous</span>Indigo</a><a class="nx" href="surfaces.html"><span>Next</span>Surfaces</a></nav>
@@ -180,7 +180,7 @@
   <button class="btn" id="unzoom" aria-label="Zoom out"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M7.5 10.5h6M15.5 15.5L20 20"/></svg></button>
 </div>
 <script>
-const WORKS = [{"id": "g-146", "title": "Cobalt band", "images": [["g-146", 5120, 2858]]}, {"id": "g-101", "title": "One line", "images": [["g-101", 4096, 4096]]}, {"id": "g-147", "title": "Gold line", "images": [["g-147", 2858, 5120]]}];
+const WORKS = [{"id": "g-146", "title": "Cobalt band", "images": [["g-146", 5120, 2858]]}, {"id": "g-101", "title": "One line", "images": [["g-101", 4096, 4096]]}, {"id": "g-147", "title": "Gold line", "images": [["g-147", 2858, 5120]]}, {"id": "g-131", "title": "Loop", "images": [["g-131", 2858, 5120]]}];
 // flat sequence: every image of every work, in order
 const SEQ = [];
 WORKS.forEach(w => w.images.forEach((im, i) => SEQ.push({ work:w, n:i, key:im[0], w:im[1], h:im[2] })));
