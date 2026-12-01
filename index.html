@@ -80,13 +80,16 @@
     .copy a{transition:none}
   }
 
-  /* Joe's picks (November 29, 2026): Geist Mono, black ink, the colour behind everything. The name and links sit on the one white panel;
-     the drawn page stays directly on the colour. The panel is a hair short of opaque so browsers keep drawing the colour beneath it. */
+  /* Joe's picks (November 29, 2026): Geist Mono, black ink, the colour behind everything.
+     Joe's pick (December 1, 2026, home title card study): no panel on home. The name, role, and links sit straight on the colour,
+     and the drawing's margin, sized to the text, is the quiet zone. The role line is full ink and the link underline track is ink at 30%,
+     since soft grey and faint grey don't read on the colour. */
   html.dark{--paper:#000;--ink:#fff;--soft:#9d9ea5;--faint:#2b2b30}
   .grain{z-index:0}
   #doc,#dz,#fx{z-index:1}
-  .copy{background:color-mix(in srgb,var(--paper) 99.6%,transparent);padding:28px 34px 32px;margin-left:-34px}
-  @media (max-width:719px){.copy{left:12px;right:12px;top:12px;margin-left:0;padding:18px 18px 20px}}
+  .copy .role{color:var(--ink)}
+  .copy a{background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1px no-repeat,linear-gradient(color-mix(in srgb,var(--ink) 30%,transparent),color-mix(in srgb,var(--ink) 30%,transparent)) 0 100%/100% 1px no-repeat}
+  .copy a:hover,.copy a:focus-visible{background-size:100% 1px,100% 1px}
 </style>
 <script src="/theme.js"></script>
 <script src="/gradient.js" defer></script>
